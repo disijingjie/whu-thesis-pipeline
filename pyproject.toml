@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whu-thesis-pipeline"
+version = "0.1.0"
+description = "Markdown to DOCX thesis pipeline for Wuhan University"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Wenming", email = "ambit@qq.com"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "python-docx>=0.8.11",
+    "pyyaml>=6.0",
+    "click>=8.0",
+    "jinja2>=3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black>=22.0",
+    "flake8>=4.0",
+]
+
+[project.scripts]
+whu-thesis = "whu_thesis.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/disijingjie/whu-thesis-pipeline"
+Repository = "https://github.com/disijingjie/whu-thesis-pipeline"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ['py310']

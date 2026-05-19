@@ -1,0 +1,143 @@
+# 武汉大学博士学位论文格式规则
+# WHU PhD Thesis Format Specification
+
+meta:
+  school: 武汉大学
+  degree: 博士
+  degree_en: Doctor of Philosophy
+  document_type: 学位论文
+
+# 字体与字号
+typography:
+  font:
+    main: 宋体                    # 正文
+    main_en: Times New Roman      # 英文正文
+    heading: 黑体                 # 一级标题
+    heading2: 楷体                # 二级标题
+    caption: 宋体                 # 图表标题
+    code: Courier New             # 代码
+  size:
+    title: 小二（18pt）           # 论文题目
+    heading1: 三号（16pt）        # 章标题
+    heading2: 小三（15pt）        # 节标题
+    heading3: 四号（14pt）        # 小节标题
+    body: 小四（12pt）            # 正文
+    caption: 五号（10.5pt）       # 图表标题
+    footnote: 小五（9pt）         # 脚注
+  line_spacing: 1.5               # 行距
+  paragraph_spacing: 0pt          # 段前段后
+
+# 页面设置
+page:
+  paper: A4
+  width: 210mm
+  height: 297mm
+  margin:
+    top: 25mm
+    bottom: 25mm
+    left: 30mm                    # 装订边
+    right: 25mm
+  header: 20mm
+  footer: 15mm
+
+# 页眉页脚
+header_footer:
+  header:
+    enabled: true
+    content: 武汉大学博士学位论文
+    align: center
+    font_size: 10.5pt
+    border_bottom: true
+  footer:
+    enabled: true
+    page_number: true
+    align: center
+    font_size: 10.5pt
+
+# 章节结构要求
+structure:
+  front_matter:
+    - 封面
+    - 中文摘要
+    - 英文摘要（Abstract）
+    - 目录
+    - 图目录（可选）
+    - 表目录（可选）
+  body_chapters:
+    min_count: 5
+    max_count: 8
+    required:
+      - 绪论
+      - 结论与展望
+  back_matter:
+    - 参考文献
+    - 致谢
+    - 攻读学位期间科研成果
+
+# 图表规范
+figures_tables:
+  figure:
+    caption_position: below
+    caption_format: "图{chapter}-{seq} {title}"
+    font_size: 10.5pt
+    align: center
+  table:
+    caption_position: above
+    caption_format: "表{chapter}-{seq} {title}"
+    font_size: 10.5pt
+    align: center
+    style: 三线表
+
+# 参考文献
+references:
+  style: GB/T 7714-2015
+  format:
+    journal: "[序号] 作者. 题名[J]. 刊名, 年, 卷(期): 页码."
+    book: "[序号] 作者. 书名[M]. 出版地: 出版社, 年."
+    thesis: "[序号] 作者. 题名[D]. 保存地: 保存单位, 年."
+    web: "[序号] 作者. 题名[EB/OL]. 网址, 访问日期."
+  numbering: sequential           # 顺序编码制
+
+# 脚注
+footnotes:
+  style: 页面底端
+  numbering: per_page             # 每页重新编号
+  font_size: 9pt
+
+# 健康度检查规则
+health_check:
+  chapter_structure:
+    enabled: true
+    min_chapters: 5
+    max_chapters: 8
+    required_chapters: ["绪论", "结论"]
+  references:
+    enabled: true
+    min_count: 80
+    cn_en_ratio: [0.6, 0.9]       # 中文占比 60%-90%
+    self_citation_max: 5
+  figures:
+    enabled: true
+    min_count: 10
+    required_formats: [".png", ".jpg", ".pdf"]
+  tables:
+    enabled: true
+    min_count: 5
+    style_check: 三线表
+  abstract:
+    enabled: true
+    cn_min_chars: 800
+    cn_max_chars: 1200
+    en_min_words: 500
+    en_max_words: 800
+    keywords_min: 3
+    keywords_max: 5
+  citation_integrity:
+    enabled: true
+    check_orphan_refs: true       # 检查正文中未引用的文献
+    check_missing_refs: true      # 检查引用但未列出的文献
+  format_compliance:
+    enabled: true
+    check_page_margin: true
+    check_font: true
+    check_line_spacing: true
